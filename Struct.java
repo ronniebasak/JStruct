@@ -139,6 +139,11 @@ public class Struct {
     public byte[] pack_single_data(char fmt, long val){
         byte[] bx;
         switch (fmt){
+            case 'b':
+            case 'B':
+                bx = new byte[]{ (byte) (val & 0xff) };
+                break;
+
             case 'h':
                 short value = (short) (val & 0xffff);
                 bx = packRaw_16b(value);
@@ -297,6 +302,18 @@ public class Struct {
     public long unpack_single_data(char fmt, byte[] val) throws Exception{
         long var = 0;
         switch (fmt){
+            case 'b':
+                if(val.length!=1)
+                    throw new Exception("Byte length mismatch");
+                var = val[0];
+                break;
+
+            case 'B':
+                if(val.length!=1)
+                    throw new Exception("Byte length mismatch");
+                var = val[0] & 0xff;
+                break;
+
             case 'h':
                 if(val.length!=2)
                     throw new Exception("Byte length mismatch");
@@ -365,6 +382,7 @@ public class Struct {
             bxx = new long[fmt.length()];
         }
         char c;
+        byte[] bByte = new byte[1];
         byte[] bShort = new byte[2];
         byte[] bLong = new byte[4];
         ByteArrayInputStream bs = new ByteArrayInputStream(vals);
@@ -384,7 +402,11 @@ public class Struct {
             }
             else {
                 if ((c != '>') && (c != '<') && (c != '@') && (c != '!')) {
-                    if (c == 'h' || c == 'H') {
+                    if (c == 'b' || c == 'B') {
+                        int read = bs.read(bByte);
+                        bxx[p] = unpack_single_data(c, bByte);
+                    }
+                    else if (c == 'h' || c == 'H') {
                         int read = bs.read(bShort);
                         bxx[p] = unpack_single_data(c, bShort);
                     }

@@ -37,6 +37,8 @@ therefore the length of vals must be equal to the expected length, else it will 
   * ! : Network byte order, same as >
 
   Apart from them the following code specifiers are supported in this version:
+  * b : 2's complement Signed byte (1 byte)
+  * B : Unsigned byte (1 byte)
   * h : 2's complement Signed Short (2 bytes) 
   * H : Unsigned Short (2 bytes)
   * i : 2's complemen  Signed int (4 bytes)
