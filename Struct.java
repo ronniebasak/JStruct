@@ -283,7 +283,7 @@ public class Struct {
             reverseBytes(val);
 
         long x;
-        x = (val[0]<<24) | (val[1]<<16) | (val[2]<<8) | (val[3]);
+        x = (val[0]<<24) | ((val[1] & 0xff)<<16) | ((val[2] & 0xff)<<8) | (val[3] & 0xff);
         if ((x>>>31&1)==1){
             x = ((x^0x7fffffff)&0x7fffffff)+1; //2's complement 32 bit
             x *= -1;
